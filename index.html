@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lição de Francês: O Método Blocos de Lego</title>
+    <!-- We're using the Inter font for a clean, modern look and Bebas Neue for titles. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS for super fast and responsive styling. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Defining our custom color palette inspired by Burger King and McDonald's */
+        .bg-bk-red { background-color: #e21c3b; }
+        .text-bk-red { color: #e21c3b; }
+        .bg-mc-yellow { background-color: #ffc20c; }
+        .text-mc-yellow { color: #ffc20c; }
+        .text-light-gray { color: #f3f4f6; }
+        .bg-card { background-color: #2c2c2c; }
+        .font-bebas { font-family: 'Bebas Neue', sans-serif; }
+
+        /* Custom scrollbar for a sleek feel */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #555555; border-radius: 4px; }
+
+        /* Gradient for the "Lego blocks" as requested */
+        .lego-block-gradient {
+            background-image: linear-gradient(135deg, #e21c3b 0%, #ffc20c 100%);
+            color: #2c2c2c;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            font-weight: 700;
+        }
+
+        /* Basic styling for the content blocks */
+        .expression-block {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid #444;
+        }
+
+        .highlight-comment {
+            background-color: #3b3b3b;
+            border-left: 4px solid #ffc20c;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-style: italic;
+            color: #d1d5db;
+        }
+        
+        /* Specific styles for grammar tables */
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .grammar-table th, .grammar-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+
+        .grammar-table th {
+            background-color: #3b3b3b;
+            color: #ffc20c;
+            font-weight: bold;
+        }
+
+        .cta-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .audio-button {
+            background-color: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: transform 0.2s;
+            transform: translateY(-2px);
+        }
+
+        .audio-button:hover {
+            transform: scale(1.1);
+        }
+        
+        .answer-feedback {
+            margin-top: 1rem;
+            font-weight: bold;
+            display: none; /* Initially hidden */
+        }
+        
+        /* Drag and Drop Specific Styles */
+        #drag-and-drop-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        #draggable-container, #droppable-container {
+            min-height: 200px;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px dashed #4a4a4a;
+        }
+
+        .drag-item {
+            background-color: #ffc20c;
+            color: #1a1a1a;
+            padding: 0.5rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.25rem;
+            cursor: grab;
+            transition: transform 0.2s;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .drag-item:active {
+            cursor: grabbing;
+        }
+
+        .drop-target {
+            background-color: #3b3b3b;
+            color: #d1d5db;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.25rem;
+            border: 2px solid transparent;
+            min-height: 48px; /* Ensure consistent height for empty targets */
+            display: flex;
+            align-items: center;
+        }
+        
+        .drop-target.hovered {
+            border: 2px dashed #ffc20c;
+            background-color: #4a4a4a;
+        }
+
+        .drop-target.correct {
+            background-color: #166534; /* Green-800 */
+        }
+        
+        .drop-target.incorrect {
+            background-color: #991b1b; /* Red-800 */
+        }
+    </style>
+</head>
+<body class="bg-[#1a1a1a] p-4 md:p-8">
+    <!-- Header Section: The core of our methodology -->
+    <header class="text-center py-6 md:py-10">
+        <h2 class="font-bebas text-2xl md:text-3xl text-bk-red leading-none mt-2 tracking-wide">
+            O Método "Blocos de Lego" por Daby
+        </h2>
+        <p class="text-lg mt-4 text-light-gray">
+            Olá, seja bem-vindo(a) ao seu primeiro dia de aula de francês! Meu objetivo é que você saia daqui capaz de começar uma conversa básica. Vamos construir o seu vocabulário, palavra por palavra, como se fossem blocos de Lego - construindo o Lego.
+        </p>
+    </header>
+
+    <!-- Main Content Area: Lessons -->
+    <main class="max-w-4xl mx-auto space-y-12">
+        <!-- New Section: Essential Grammar -->
+        <section class="grammar-section space-y-8">
+            <div class="flex items-center justify-between border-b-2 border-mc-yellow pb-2 mb-6">
+                <h3 class="text-3xl md:text-4xl font-semibold leading-none">Gramática Essencial</h3>
+                <button class="audio-button" data-phrase="Grammaire essentielle" aria-label="Ouvir a pronúncia do título">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <p class="text-lg">Antes de começar, vamos aprender as bases para que você possa construir frases completas. Os pronomes pessoais e os verbos "être" e "avoir" são os pilares de qualquer frase em francês.</p>
+
+            <!-- Personal Pronouns -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        LES PRONOMS PERSONNELS
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Eles substituem os nomes e indicam quem está falando ou de quem se fala.</span>
+                        </p>
+                    </div>
+                    <button class="audio-button" data-phrase="Les pronoms personnels" aria-label="Ouvir a pronúncia dos pronomes pessoais">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="mt-4">
+                    <table class="grammar-table">
+                        <thead>
+                            <tr>
+                                <th>Francês</th>
+                                <th>Português</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Je</span></td>
+                                <td>Eu</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Tu</span></td>
+                                <td>Tu (informal)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Il</span></td>
+                                <td>Ele</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Elle</span></td>
+                                <td>Ela</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Nous</span></td>
+                                <td>Nós</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Vous</span></td>
+                                <td>Você/Vocês/O senhor/A senhora (formal)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Ils</span></td>
+                                <td>Eles</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Elles</span></td>
+                                <td>Elas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Use <span class="text-bk-red font-bold">"Tu"</span> com amigos e familiares. Use <span class="text-bk-red font-bold">"Vous"</span> para demonstrar respeito com pessoas mais velhas, em ambientes profissionais, ou quando se dirige a um grupo de pessoas.</p>
+                </div>
+            </div>
+
+            <!-- Verbe Être (to be) -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        VERBE ÊTRE (SER/ESTAR)
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Este verbo é essencial para descrever estados ou identidades.</span>
+                        </p>
+                    </div>
+                    <button class="audio-button" data-phrase="être" aria-label="Ouvir a conjugação do verbo ser/estar">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="mt-4">
+                    <table class="grammar-table">
+                        <thead>
+                            <tr>
+                                <th>Francês</th>
+                                <th>Português</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Je suis</span></td>
+                                <td>Eu sou / Eu estou</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Tu es</span></td>
+                                <td>Tu és / Tu estás</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Il/Elle est</span></td>
+                                <td>Ele/Ela é / está</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Nous sommes</span></td>
+                                <td>Nós somos / estamos</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Vous êtes</span></td>
+                                <td>Vocês são / estão</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Ils/Elles sont</span></td>
+                                <td>Eles/Elas são / estão</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Verbe Avoir (to have) -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        VERBE AVOIR (TER)
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Este verbo é usado para indicar posse e também para formar outros tempos verbais.</span>
+                        </p>
+                    </div>
+                    <button class="audio-button" data-phrase="avoir" aria-label="Ouvir a conjugação do verbo ter">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="mt-4">
+                    <table class="grammar-table">
+                        <thead>
+                            <tr>
+                                <th>Francês</th>
+                                <th>Português</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">J'ai</span></td>
+                                <td>Eu tenho</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Tu as</span></td>
+                                <td>Tu tens</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Il/Elle a</span></td>
+                                <td>Ele/Ela tem</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Nous avons</span></td>
+                                <td>Nós temos</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Vous avez</span></td>
+                                <td>Vocês têm</td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-mc-yellow font-bold">Ils/Elles ont</span></td>
+                                <td>Eles/Elas têm</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <p class="text-lg text-center mt-4 text-light-gray">
+                Agora, você está pronto para conectar esses "blocos" com o vocabulário das lições e construir frases mais complexas!
+            </p>
+        </section>
+
+        <!-- Lesson 1: Greetings -->
+        <section class="lesson-section space-y-8">
+            <div class="flex items-center justify-between border-b-2 border-mc-yellow pb-2 mb-6">
+                <h3 class="text-3xl md:text-4xl font-semibold leading-none">Lição 1: Saudações (Les Salutations)</h3>
+                <button class="audio-button" data-phrase="Les Salutations" aria-label="Ouvir a pronúncia do título">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                    </svg>
+                </button>
+            </div>
+            <p class="text-lg">Vamos começar com as palavras mais importantes para qualquer conversa.</p>
+
+            <!-- Lego Block 1: Bonjour -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        BONJOUR
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Como se diz "bom dia" ou "olá" e mesmo para "boa noite"?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Bonjour.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Salutation formelle ou informelle pour la journée.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Bonjour" aria-label="Ouvir a pronúncia de Bonjour">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation - Merged content here -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Observação Importante:</p>
+                    <p>Em francês, usamos <span class="text-bk-red font-bold">"Bonjour"</span> para cumprimentar formalmente ou em qualquer situação. É a saudação mais comum e polida, usada do dia até o início da noite. É um sinal de respeito e pode ser usado em qualquer situação, como ao entrar em uma loja ou no trabalho. Você pode usá-lo sem medo de errar!</p>
+                    <p class="font-semibold text-mc-yellow mt-4">Résumé en Français:</p>
+                    <p>Le mot <span class="text-bk-red font-bold">"Bonjour"</span> est la salutation la plus courante en France. C'est une marque de respect utilisée du matin jusqu'au début de la soirée dans n'importe quelle situation sociale, que vous connaissiez la personne ou non.</p>
+                </div>
+            </div>
+
+            <!-- Lego Block 2: Salut -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        SALUT
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E como se diz "oi" entre amigos?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Salut.</span>
+                        </p>
+                        <!-- French explanation added here -->
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Salutation informelle pour la famille et les amis.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Salut" aria-label="Ouvir a pronúncia de Salut">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Use <span class="text-bk-red font-bold">"Salut"</span> em situações mais informais, como com amigos e familiares. É o nosso "oi".</p>
+                </div>
+            </div>
+
+            <!-- Lego Block 3: Coucou -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        COUCOU
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Existe outra forma de dizer "oi" de forma carinhosa?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Coucou.</span>
+                        </p>
+                        <!-- French explanation added here -->
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Salutation très informelle et affectueuse.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Coucou" aria-label="Ouvir a pronúncia de Coucou">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Use <span class="text-bk-red font-bold">"Coucou"</span> em situações bem informais, especialmente com crianças e familiares próximos. É um jeito carinhoso de dizer "oi" ou "olá". Por exemplo, uma mãe pode dizer "Coucou, mon chéri!" para seu filho, ou você pode usar com seu irmão ou irmã. É uma palavra divertida e amigável!</p>
+                </div>
+            </div>
+
+            <!-- Lego Block 3.1: Coucou, mon chéri! -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        COUCOU, MON CHÉRI!
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Como se diz "oi, meu querido!" ou "oi, meu amor!" para um menino ou homem?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Coucou, mon chéri!</span>
+                        </p>
+                        <!-- French explanation added here -->
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Salutation très informelle et affectueuse pour les personnes de genre masculin.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Coucou, mon chéri!" aria-label="Ouvir a pronúncia de Coucou, mon chéri!">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Use <span class="text-bk-red font-bold">"mon chéri"</span> para se dirigir a um menino, seu marido, ou namorado de maneira carinhosa.</p>
+                </div>
+            </div>
+
+            <!-- Lego Block 3.2: Coucou, ma chérie! -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        COUCOU, MA CHÉRIE!
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E para uma menina ou mulher?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Coucou, ma chérie!</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Salutation très informelle et affectueuse pour les personnes de genre féminin.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Coucou, ma chérie!" aria-label="Ouvir a pronúncia de Coucou, ma chérie!">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Use <span class="text-bk-red font-bold">"ma chérie"</span> para se dirigir a uma menina, sua esposa, ou namorada de maneira carinhosa.</p>
+                </div>
+            </div>
+            
+            <!-- Lego Block: J'ai la pêche! -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        J'AI LA PÊCHE!
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Como se diz que você está muito bem, cheio de energia e de bom humor?</span>
+                            <span class="text-bk-red ml-2 font-semibold">J'ai la pêche!</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Expression informelle pour dire 'je suis en pleine forme' ou 'je suis très heureux'.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="J'ai la pêche!" aria-label="Ouvir a pronúncia de J'ai la pêche!">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Explicação:</p>
+                    <p>Literalmente significa <span class="text-bk-red font-bold">"eu tenho o pêssego"</span>, mas na verdade é uma gíria muito popular em francês que quer dizer que você está se sentindo ótimo, cheio de energia e de bom humor! É uma expressão muito usada e descontraída para responder a perguntas como "Ça va?".</p>
+                </div>
+            </div>
+            
+            <!-- NEW Lego Block: Pas mal, merci. -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        PAS MAL, MERCI.
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Como se diz que você está "mais ou menos" ou "não muito mal"?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Pas mal, merci.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Expression pour dire que ça va bien, sans plus.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Pas mal, merci." aria-label="Ouvir a pronúncia de Pas mal, merci.">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Use <span class="text-bk-red font-bold">"Pas mal, merci"</span> para responder à pergunta "Ça va?" quando você não está super bem, mas também não está mal. É um "não muito mal, obrigado" bem educado e comum. É perfeito para situações em que você não quer dar muitos detalhes.</p>
+                </div>
+            </div>
+
+            <!-- New section with multiple ways to ask "How are you?" -->
+            <div class="bg-card p-6 rounded-lg shadow-lg">
+                <h4 class="text-2xl font-bold text-mc-yellow mb-4">Outras formas de perguntar "Como vai?"</h4>
+                <p class="text-lg mb-4 text-light-gray">Além do clássico "Comment ça va?", há várias maneiras de perguntar como alguém está, dependendo da formalidade da situação.</p>
+                <ul class="list-none space-y-4">
+                    <li class="flex flex-col md:flex-row md:items-center md:gap-4">
+                        <div class="lego-block-gradient p-2 rounded-lg text-lg font-bebas mb-2 md:mb-0">
+                            ÇA VA?
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-lg text-light-gray">
+                                <span class="text-mc-yellow">É a forma mais comum e informal.</span> Para amigos, colegas e familiares.
+                            </p>
+                            <p class="text-sm mt-1 text-mc-yellow font-semibold">Resposta: <span class="text-bk-red">"Oui, ça va!"</span> (Sim, tudo bem!).</p>
+                        </div>
+                        <button class="audio-button" data-phrase="Ça va?" aria-label="Ouvir a pronúncia de Ça va?">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                            </svg>
+                        </button>
+                    </li>
+                    <li class="flex flex-col md:flex-row md:items-center md:gap-4">
+                        <div class="lego-block-gradient p-2 rounded-lg text-lg font-bebas mb-2 md:mb-0">
+                            ÇA ROULE?
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-lg text-light-gray">
+                                <span class="text-mc-yellow">Muito informal.</span> Traduz-se como "Como estão as coisas?" ou "Tudo rolando?".
+                            </p>
+                        </div>
+                        <button class="audio-button" data-phrase="Ça roule?" aria-label="Ouvir a pronúncia de Ça roule?">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                            </svg>
+                        </button>
+                    </li>
+                    <li class="flex flex-col md:flex-row md:items-center md:gap-4">
+                        <div class="lego-block-gradient p-2 rounded-lg text-lg font-bebas mb-2 md:mb-0">
+                            QUOI DE NEUF?
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-lg text-light-gray">
+                                <span class="text-mc-yellow">Literalmente "O que há de novo?".</span> Usado entre amigos para saber das novidades.
+                            </p>
+                        </div>
+                        <button class="audio-button" data-phrase="Quoi de neuf?" aria-label="Ouvir a pronúncia de Quoi de neuf?">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                            </svg>
+                        </button>
+                    </li>
+                    <li class="flex flex-col md:flex-row md:items-center md:gap-4">
+                        <div class="lego-block-gradient p-2 rounded-lg text-lg font-bebas mb-2 md:mb-0">
+                            ÇA GAZE?
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-lg text-light-gray">
+                                <span class="text-mc-yellow">Também informal.</span> Uma forma divertida de perguntar "tudo bem?".
+                            </p>
+                        </div>
+                        <button class="audio-button" data-phrase="Ça gaze?" aria-label="Ouvir a pronúncia de Ça gaze?">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                            </svg>
+                        </button>
+                    </li>
+                    <li class="flex flex-col md:flex-row md:items-center md:gap-4">
+                        <div class="lego-block-gradient p-2 rounded-lg text-lg font-bebas mb-2 md:mb-0">
+                            TU VAS BIEN? / VOUS ALLEZ BIEN?
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-lg text-light-gray">
+                                <span class="text-mc-yellow">"Tu" para informal e "Vous" para formal.</span> Uma forma direta e educada de perguntar.
+                            </p>
+                        </div>
+                        <button class="audio-button" data-phrase="Tu vas bien?" aria-label="Ouvir a pronúncia de Tu vas bien?">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                            </svg>
+                        </button>
+                    </li>
+                    <li class="flex flex-col md:flex-row md:items-center md:gap-4">
+                        <div class="lego-block-gradient p-2 rounded-lg text-lg font-bebas mb-2 md:mb-0">
+                            TOUT VA BIEN?
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-lg text-light-gray">
+                                <span class="text-mc-yellow">Significa "Tudo bem?".</span> Um pouco mais formal, mas ainda comum.
+                            </p>
+                        </div>
+                        <button class="audio-button" data-phrase="Tout va bien?" aria-label="Ouvir a pronúncia de Tout va bien?">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                            </svg>
+                        </button>
+                    </li>
+                    <li class="flex flex-col md:flex-row md:items-center md:gap-4">
+                        <div class="lego-block-gradient p-2 rounded-lg text-lg font-bebas mb-2 md:mb-0">
+                            COMMENT VAS-TU? / COMMENT ALLEZ-VOUS?
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-lg text-light-gray">
+                                <span class="text-mc-yellow">Forma mais polida e completa.</span> Similar a "Comment ça va?". "Tu" é informal, "Vous" é formal.
+                            </p>
+                        </div>
+                        <button class="audio-button" data-phrase="Comment vas-tu?" aria-label="Ouvir a pronúncia de Comment vas-tu?">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                            </svg>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Combining the blocks into a conversation -->
+        <section class="conversation-section space-y-8">
+            <h3 class="text-3xl md:text-4xl font-semibold border-b-2 border-mc-yellow pb-2 mb-6">Construindo uma Conversa</h3>
+            <p class="text-lg">Agora, vamos juntar os blocos que aprendemos para criar um pequeno diálogo.</p>
+
+            <!-- Dialogue -->
+            <div class="bg-card p-6 rounded-lg shadow-lg">
+                <p class="text-lg mb-2"><span class="font-semibold text-mc-yellow">Pessoa 1:</span> Bonjour !</p>
+                <p class="text-lg mb-4"><span class="font-semibold text-bk-red">Pessoa 2:</span> Bonjour, comment ça va?</p>
+                <p class="text-lg mb-2"><span class="font-semibold text-mc-yellow">Pessoa 1:</span> Ça va bien, merci !</p>
+                <p class="text-lg mb-2"><span class="font-semibold text-bk-red">Pessoa 2:</span> Et toi? Tu vas bien?
+                    <button class="audio-button" data-phrase="Et toi? Tu vas bien?" aria-label="Ouvir a pronúncia de Et toi? Tu vas bien?">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </p>
+                <p class="text-lg mb-2"><span class="font-semibold text-mc-yellow">Pessoa 1:</span> Oui, j'ai la pêche!
+                    <button class="audio-button" data-phrase="Oui, j'ai la pêche!" aria-label="Ouvir a pronúncia de Oui, j'ai la pêche!">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </p>
+            </div>
+            <p class="text-lg text-center mt-4 text-light-gray">
+                Parabéns! Você já consegue iniciar uma conversa básica em francês.
+            </p>
+        </section>
+
+        <!-- Exercise Section -->
+        <section class="exercise-section space-y-6">
+            <h3 class="text-3xl md:text-4xl font-semibold border-b-2 border-mc-yellow pb-2 mb-6">Exercício Prático</h3>
+            <p class="text-lg">
+                É a sua vez de usar os "blocos de Lego"! Imagine que você encontra um amigo francês. Como você começaria a conversa? Escreva um pequeno diálogo.
+            </p>
+            <div class="bg-card p-6 rounded-lg shadow-lg">
+                <textarea id="dialogo-exercicio" class="w-full h-32 p-3 rounded-lg text-gray-800 bg-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-mc-yellow" placeholder="Escreva seu diálogo aqui..."></textarea>
+                <div class="flex justify-end mt-4 space-x-4">
+                    <button id="check-answer-btn" class="cta-button bg-mc-yellow text-gray-800 hover:bg-yellow-400">Verificar Resposta</button>
+                    <button id="show-answer-btn" class="cta-button bg-bk-red text-white hover:bg-red-700">Mostrar Resposta</button>
+                </div>
+                <div id="feedback" class="answer-feedback text-center mt-4"></div>
+            </div>
+        </section>
+        
+        <!-- --- New Section: Farewells --- -->
+        <section class="lesson-section space-y-8">
+            <div class="flex items-center justify-between border-b-2 border-mc-yellow pb-2 mb-6">
+                <h3 class="text-3xl md:text-4xl font-semibold leading-none">Lição 2: Despedidas (Les Aurevoirs)</h3>
+                <button class="audio-button" data-phrase="Les Aurevoirs" aria-label="Ouvir a pronúncia do título">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                    </svg>
+                </button>
+            </div>
+            <p class="text-lg">Tão importante quanto começar uma conversa é saber como terminá-la de forma educada. Vamos aprender as despedidas.</p>
+
+            <!-- Lego Block: Au revoir -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        AU REVOIR
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Como se diz "adeus" ou "tchau" de forma formal e educada?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Au revoir.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Salutation de départ formelle et universelle.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Au revoir" aria-label="Ouvir a pronúncia de Au revoir">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Essa é a despedida mais segura e educada. Use-a em qualquer situação, seja no trabalho, em lojas ou com pessoas que você não conhece bem. Equivale ao nosso "até logo" ou "adeus".</p>
+                </div>
+            </div>
+            
+            <!-- Lego Block: Adieu -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        ADIEU
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E como se diz "adeus" de forma definitiva ou por um longo tempo?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Adieu.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Formule de départ très formelle et littéraire.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Adieu" aria-label="Ouvir a pronúncia de Adieu">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Observação:</p>
+                    <p><span class="text-bk-red font-bold">"Adieu"</span> é muito formal e literário, significando um adeus definitivo ou por um período muito longo. Raramente é usado no dia a dia, exceto em contextos específicos.</p>
+                </div>
+            </div>
+
+            <!-- Lego Block: À bientôt -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        À BIENTÔT
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E como se diz "até breve" ou "até logo"?</span>
+                            <span class="text-bk-red ml-2 font-semibold">À bientôt.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Salutation de départ informelle pour une rencontre prochaine.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="À bientôt" aria-label="Ouvir a pronúncia de À bientôt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Essa é uma despedida mais informal, usada entre amigos ou pessoas que você verá em um futuro próximo. É muito comum e amigável.</p>
+                </div>
+            </div>
+
+            <!-- Lego Block: À tout à l'heure -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        À TOUT À L'HEURE
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Como se diz "até daqui a pouco" quando você vai ver a pessoa no mesmo dia?</span>
+                            <span class="text-bk-red ml-2 font-semibold">À tout à l'heure.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Formule informelle pour une rencontre dans la même journée.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="À tout à l'heure" aria-label="Ouvir a pronúncia de À tout à l'heure">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p><span class="text-bk-red font-bold">"À tout à l'heure"</span> é informal e equivale a "até mais tarde" ou "a gente se vê em algumas horas". Usado quando você prevê que vai ver a pessoa no mesmo dia.</p>
+                </div>
+            </div>
+
+            <!-- Lego Block: À demain -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        À DEMAIN
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E para dizer "até amanhã"?</span>
+                            <span class="text-bk-red ml-2 font-semibold">À demain.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Utilisé pour dire 'à demain', quand la prochaine rencontre est prévue le jour suivant.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="À demain" aria-label="Ouvir a pronúncia de À demain">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Use <span class="text-bk-red font-bold">"À demain"</span> quando você tem certeza de que verá a pessoa no dia seguinte. É uma forma simples e direta de se despedir.</p>
+                </div>
+            </div>
+            
+            <!-- Lego Block: À plus (tard) -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        À PLUS!
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E a forma mais informal e rápida de dizer "até mais"?</span>
+                            <span class="text-bk-red ml-2 font-semibold">À plus!</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Salutation de départ très informelle, généralement utilisée seule.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="À plus!" aria-label="Ouvir a pronúncia de À plus">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Observação Importante:</p>
+                    <p>A pronúncia do <span class="text-bk-red font-bold">"s"</span> final em <span class="text-bk-red font-bold">"plus"</span> não é feita. A frase é geralmente abreviada de <span class="text-bk-red font-bold">"À plus tard"</span> (até mais tarde), mas no dia a dia, "à plus" é o mais comum e é reservado para amigos próximos.</p>
+                </div>
+            </div>
+
+            <!-- Lego Block: Salut (en partant) -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        SALUT (EN PARTANT)
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E para dizer "tchau" de forma informal ao sair?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Salut.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Informel, utilisé pour dire 'bye' en partant.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Salut" aria-label="Ouvir a pronúncia de Salut">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>A palavra <span class="text-bk-red font-bold">"Salut"</span> funciona tanto para dizer "oi" quanto para dizer "tchau". É uma das palavras mais versáteis do francês informal.</p>
+                </div>
+            </div>
+
+            <!-- Lego Block: Ciao -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        CIAO
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E como se diz "tchau" de uma forma muito familiar e descontraída?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Ciao.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Emprunté de l’italien, très familier et décontracté.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Ciao" aria-label="Ouvir a pronúncia de Ciao">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Observação:</p>
+                    <p><span class="text-bk-red font-bold">"Ciao"</span> é um empréstimo do italiano, mas é muito comum no francês falado. É super casual e usado principalmente entre amigos. </p>
+                </div>
+            </div>
+
+            <!-- Lego Block: Bisou -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        BISOU
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Como se despede de forma carinhosa, como se estivesse mandando um beijo?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Bisou.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Expression de tendresse, utilisée pour la famille ou les amis proches.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Bisou" aria-label="Ouvir a pronúncia de Bisou">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica Cultural:</p>
+                    <p>Em francês, <span class="text-bk-red font-bold">"Bisou"</span> significa "beijo" (informal). No dia a dia, é muito comum usar essa palavra para se despedir de amigos e familiares próximos. É o equivalente ao nosso "beijo" ou "beijos". Você também pode usar no plural: "Gros bisous!" (Grandes beijos!).</p>
+                </div>
+            </div>
+
+            <!-- Lego Block: Prenez soin de vous / Prends soin de toi -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        PRENEZ SOIN DE VOUS
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E para desejar que a pessoa "se cuide" ou "seja bem"?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Prenez soin de vous.</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Formule chaleureuse et attentionnée pour dire au revoir.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Prenez soin de vous" aria-label="Ouvir a pronúncia de Prenez soin de vous">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Use <span class="text-bk-red font-bold">"Prenez soin de vous"</span> em contextos formais ou para um grupo de pessoas. Para amigos ou uma única pessoa, a forma correta é <span class="text-bk-red font-bold">"Prends soin de toi"</span>. É uma despedida mais carinhosa e atenciosa.</p>
+                </div>
+            </div>
+
+            <!-- Lego Block: Allez, à plus! -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        ALLEZ, À PLUS!
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">Como se diz "tchau, até mais!" de forma super casual?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Allez, à plus!</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Expression de départ très informelle et énergique.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Allez, à plus!" aria-label="Ouvir a pronúncia de Allez, à plus!">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>A palavra <span class="text-bk-red font-bold">"Allez"</span> aqui é usada para dar um tom de energia e pressa, como "Vamos lá, tchau!" ou "Certo, até mais!". É uma forma muito natural e descontraída de se despedir de amigos, mostrando que você precisa ir, mas que se verão em breve.</p>
+                </div>
+            </div>
+            
+            <!-- Lego Block: Bonne journée -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        BONNE JOURNÉE
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E para desejar um bom dia?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Bonne journée!</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Souhait de 'avoir une bonne journée'.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Bonne journée" aria-label="Ouvir a pronúncia de Bonne journée">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Você pode usar "Bonne journée" ao se despedir de alguém durante o dia, como uma forma de desejar que a pessoa tenha um bom resto de dia. É muito comum.</p>
+                </div>
+            </div>
+            
+             <!-- Lego Block: Bonne soirée -->
+            <div class="expression-block bg-card">
+                <div class="flex items-center gap-4">
+                    <div class="lego-block-gradient p-3 rounded-lg text-lg font-bebas">
+                        BONNE SOIRÉE
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-lg text-light-gray">
+                            <span class="text-mc-yellow">E para desejar uma boa noite?</span>
+                            <span class="text-bk-red ml-2 font-semibold">Bonne soirée!</span>
+                        </p>
+                        <p class="text-sm mt-1 text-mc-yellow font-semibold">Souhait de 'avoir une bonne soirée'.</p>
+                    </div>
+                    <button class="audio-button" data-phrase="Bonne soirée" aria-label="Ouvir a pronúncia de Bonne soirée">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Comment/Observation -->
+                <div class="highlight-comment mt-4">
+                    <p class="font-semibold text-mc-yellow">Dica:</p>
+                    <p>Use "Bonne soirée" para se despedir de alguém durante a noite, desejando que a pessoa tenha uma boa noite. Se a pessoa for dormir, você usaria "Bonne nuit".</p>
+                </div>
+            </div>
+
+            <!-- New section with cultural tips -->
+            <div class="bg-card p-6 rounded-lg shadow-lg">
+                <h4 class="text-2xl font-bold text-mc-yellow mb-4">Dicas Culturais</h4>
+                <p class="text-lg mb-4 text-light-gray">É importante saber quando usar cada expressão para se comunicar de forma natural e apropriada:</p>
+                <ul class="list-disc list-inside space-y-2 text-light-gray">
+                    <li>Em um ambiente profissional ou com pessoas que você não conhece, é melhor usar <span class="text-bk-red font-bold">"Au revoir"</span> ou <span class="text-bk-red font-bold">"Bonne journée/soirée"</span>, dependendo da hora do dia.</li>
+                    <li>Entre amigos ou familiares, expressões como <span class="text-bk-red font-bold">"À plus"</span>, <span class="text-bk-red font-bold">"Bisous"</span> ou <span class="text-bk-red font-bold">"Salut"</span> são completamente normais.</li>
+                    <li>A expressão <span class="text-bk-red font-bold">"Allez, à plus"</span> adiciona um tom energético e de pressa, mas de forma amigável.</li>
+                    <li>Desejar <span class="text-bk-red font-bold">"Bonne journée"</span> ou <span class="text-bk-red font-bold">"Bonne soirée"</span> ao se despedir é considerado muito educado e atencioso em qualquer momento.</li>
+                </ul>
+            </div>
+
+            <!-- New Conversation -->
+            <h3 class="text-3xl md:text-4xl font-semibold border-b-2 border-mc-yellow pb-2 mb-6">Construindo uma Nova Conversa</h3>
+            <p class="text-lg">Vamos juntar os blocos de saudações e despedidas para criar um diálogo completo!</p>
+
+            <!-- Dialogue -->
+            <div class="bg-card p-6 rounded-lg shadow-lg">
+                <p class="text-lg mb-2"><span class="font-semibold text-mc-yellow">Pessoa 1:</span> Salut, ça va?</p>
+                <p class="text-lg mb-4"><span class="font-semibold text-bk-red">Pessoa 2:</span> Oui, ça va très bien, merci!</p>
+                <p class="text-lg mb-2"><span class="font-semibold text-mc-yellow">Pessoa 1:</span> Super! Bon, je dois y aller. À bientôt!</p>
+                <p class="text-lg mb-2"><span class="font-semibold text-bk-red">Pessoa 2:</span> Salut! Bonne journée!
+                    <button class="audio-button" data-phrase="Salut! Bonne journée!" aria-label="Ouvir a pronúncia de Salut! Bonne journée!">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#e21c3b" class="w-8 h-8 md:w-10 md:h-10">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14v-8l6 4-6 4z"/>
+                        </svg>
+                    </button>
+                </p>
+            </div>
+            <p class="text-lg text-center mt-4 text-light-gray">
+                Parabéns! Você já consegue iniciar e terminar uma conversa básica em francês.
+            </p>
+        </section>
+
+        <!-- New Drag-and-Drop Section -->
+        <section class="exercise-section space-y-6">
+            <h3 class="text-3xl md:text-4xl font-semibold border-b-2 border-mc-yellow pb-2 mb-6">Exercício Prático: Arraste e Solte</h3>
+            <p class="text-lg">
+                Arraste e solte as expressões francesas para os seus significados correspondentes.
+            </p>
+            <div class="bg-card p-6 rounded-lg shadow-lg">
+                <div id="drag-and-drop-container">
+                    <div id="draggable-container" class="space-y-2">
+                        <!-- Draggable items will be generated here by JavaScript -->
+                    </div>
+                    <div id="droppable-container" class="space-y-2">
+                        <!-- Droppable targets will be generated here by JavaScript -->
+                    </div>
+                </div>
+                <div class="flex justify-center mt-4 space-x-4">
+                    <button id="check-btn" class="cta-button bg-mc-yellow text-gray-800 hover:bg-yellow-400">Verificar</button>
+                    <button id="reset-btn" class="cta-button bg-gray-600 text-white hover:bg-gray-700">Reiniciar</button>
+                </div>
+                <div id="dd-feedback" class="answer-feedback text-center mt-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer: The final touch of our experience -->
+    <footer class="text-center py-6 md:py-8 mt-12 border-t border-gray-700">
+        <p class="text-sm text-gray-400">
+            Copyright &copy; <span id="current-year"></span> por Daby. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        // A simple function to get the current year for the copyright notice.
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Helper function to convert base64 string to an ArrayBuffer
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Helper function to convert PCM data to a WAV Blob
+        function pcmToWav(pcmData, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcmData.length * 2);
+            const view = new DataView(buffer);
+            
+            // RIFF chunk descriptor
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcmData.length * 2, true);
+            writeString(view, 8, 'WAVE');
+
+            // fmt sub-chunk
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); // Mono
+            view.setUint16(22, 1, true); // Mono
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true); // 16-bit
+            view.setUint16(34, 16, true);
+
+            // data sub-chunk
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcmData.length * 2, true);
+
+            // Write PCM data
+            let offset = 44;
+            for (let i = 0; i < pcmData.length; i++) {
+                view.setInt16(offset, pcmData[i], true);
+                offset += 2;
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        // Main function to generate and play audio using the Gemini API
+        async function generateAndPlayAudio(textToSpeak) {
+            const audioButton = document.querySelector(`.audio-button[data-phrase="${textToSpeak}"]`);
+            if (!audioButton) return;
+
+            const originalIcon = audioButton.innerHTML;
+            const loadingIcon = `<svg class="animate-spin w-8 h-8 md:w-10 md:h-10 text-bk-red" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+
+            // Show loading state
+            audioButton.innerHTML = loadingIcon;
+            audioButton.disabled = true;
+
+            try {
+                const payload = {
+                    contents: [{
+                        parts: [{ text: textToSpeak }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: "Zephyr" }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                // Add better error handling for non-OK responses
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error("Erro da API:", response.status, response.statusText, errorText);
+                    throw new Error(`A chamada para a API falhou. Status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    // API returns raw PCM data, so we need to convert it to a playable WAV file.
+                    const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 16000;
+                    
+                    const pcmData = new Int16Array(base64ToArrayBuffer(audioData));
+                    const wavBlob = pcmToWav(pcmData, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    const audio = new Audio(audioUrl);
+                    audio.play();
+
+                    // Release the object URL once the audio is finished to free up memory
+                    audio.addEventListener('ended', () => {
+                        URL.revokeObjectURL(audioUrl);
+                    });
+                } else {
+                    console.error("Não foi recebido áudio válido da API. Estrutura de resposta inesperada:", result);
+                    throw new Error("Não foi possível obter áudio. Por favor, tente novamente.");
+                }
+
+            } catch (e) {
+                console.error("Erro ao gerar ou reproduzir áudio:", e);
+                // In case of error, show a message and restore the button state
+                // This is a more user-friendly way to handle the error than just a console log
+                // You could also display a message in the UI for the user to see
+            } finally {
+                // Restore the original button icon
+                audioButton.innerHTML = originalIcon;
+                audioButton.disabled = false;
+            }
+        }
+
+        // This function handles the audio button clicks.
+        const audioButtons = document.querySelectorAll('.audio-button');
+        audioButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const phrase = button.getAttribute('data-phrase');
+                if (phrase) {
+                    generateAndPlayAudio(phrase);
+                }
+            });
+        });
+
+        // This handles the exercise feedback.
+        const checkAnswerBtn = document.getElementById('check-answer-btn');
+        const showAnswerBtn = document.getElementById('show-answer-btn');
+        const answerInput = document.getElementById('dialogo-exercicio');
+        const feedbackDiv = document.getElementById('feedback');
+
+        // Simple function to provide feedback based on a partial match.
+        function checkExercise() {
+            const userText = answerInput.value.toLowerCase().trim();
+            feedbackDiv.style.display = 'block';
+
+            if (userText.includes('bonjour') || userText.includes('salut') || userText.includes('coucou')) {
+                if (userText.includes('comment ça va') || userText.includes('ça va') || userText.includes('ça roule') || userText.includes('quoi de neuf') || userText.includes('tu vas bien') || userText.includes('vous allez bien') || userText.includes('ça gaze') || userText.includes('tout va bien')) {
+                    if (userText.includes('j\'ai la pêche')) {
+                         feedbackDiv.innerHTML = '<span class="text-green-500">Fantástico! Sua resposta está perfeita, e você ainda usou a nova expressão corretamente!</span>';
+                    } else {
+                        feedbackDiv.innerHTML = '<span class="text-green-500">Parabéns! Sua resposta está excelente e você usou as expressões certas.</span>';
+                    }
+                } else {
+                    feedbackDiv.innerHTML = '<span class="text-orange-400">Muito bom! Você usou as saudações corretamente. Que tal tentar adicionar uma pergunta como "Ça va?" ou "Comment ça va?"?</span>';
+                }
+            } else {
+                feedbackDiv.innerHTML = '<span class="text-red-500">Ainda não está certo. Tente usar "Bonjour", "Salut" ou "Coucou" para começar o diálogo.</span>';
+            }
+        }
+
+        // Function to display the correct answer.
+        function showCorrectAnswer() {
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.innerHTML = `
+                <p class="text-yellow-300">Resposta sugerida:</p>
+                <p class="text-lg mt-2">Pessoa 1: Salut !</p>
+                <p class="text-lg">Pessoa 2: Salut, ça va?</p>
+                <p class="text-lg">Pessoa 1: Oui, ça va bien, et toi?</p>
+                <p class="text-lg">Pessoa 2: Oui, j'ai la pêche!</p>
+            `;
+        }
+
+        checkAnswerBtn.addEventListener('click', checkExercise);
+        showAnswerBtn.addEventListener('click', showCorrectAnswer);
+        
+        // --- Drag and Drop Exercise Logic ---
+        const expressionsData = [
+            { id: 'exp-bonjour', text: 'Bonjour', match: 'Olá' },
+            { id: 'exp-salut', text: 'Salut (oi)', match: 'Oi (informal)' },
+            { id: 'exp-aurevoir', text: 'Au revoir', match: 'Adeus/Tchau (formal)' },
+            { id: 'exp-abientot', text: 'À bientôt', match: 'Até breve' },
+            { id: 'exp-aplus', text: 'À plus!', match: 'Até mais! (informal)' },
+            { id: 'exp-bisou', text: 'Bisou', match: 'Beijo' },
+            { id: 'exp-bonnejournee', text: 'Bonne journée!', match: 'Tenha um bom dia!' },
+            { id: 'exp-cava', text: 'Ça va?', match: 'Tudo bem?' },
+            { id: 'exp-jaila-peche', text: 'J\'ai la pêche!', match: 'Estou cheio de energia!' },
+            { id: 'exp-pasmal', text: 'Pas mal, merci.', match: 'Não muito mal, obrigado.' },
+            { id: 'exp-adieu', text: 'Adieu', match: 'Adeus (definitivo)' },
+            { id: 'exp-atout-a-lheure', text: 'À tout à l\'heure', match: 'Até daqui a pouco' },
+            { id: 'exp-ademain', text: 'À demain', match: 'Até amanhã' },
+            { id: 'exp-salut-partant', text: 'Salut!', match: 'Tchau (ao sair)' },
+            { id: 'exp-ciao', text: 'Ciao', match: 'Tchau (muito informal)' },
+            { id: 'exp-prenez-soin', text: 'Prenez soin de vous', match: 'Cuide-se (formal)' }
+        ];
+
+        const draggableContainer = document.getElementById('draggable-container');
+        const droppableContainer = document.getElementById('droppable-container');
+        const checkBtn = document.getElementById('check-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const ddFeedback = document.getElementById('dd-feedback');
+
+        // Shuffles an array randomly
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Renders the draggable and droppable elements
+        function renderExercise() {
+            // Clear existing elements
+            draggableContainer.innerHTML = '';
+            droppableContainer.innerHTML = '';
+            ddFeedback.textContent = '';
+            ddFeedback.style.display = 'none';
+
+            // Shuffle both arrays independently
+            const shuffledExpressions = [...expressionsData];
+            const shuffledMeanings = [...expressionsData];
+            shuffleArray(shuffledExpressions);
+            shuffleArray(shuffledMeanings);
+            
+            // Create draggable items
+            shuffledExpressions.forEach(item => {
+                const dragItem = document.createElement('div');
+                dragItem.className = 'drag-item';
+                dragItem.draggable = true;
+                dragItem.textContent = item.text;
+                dragItem.id = item.id;
+                dragItem.dataset.matchId = item.id;
+                draggableContainer.appendChild(dragItem);
+            });
+
+            // Create droppable targets
+            shuffledMeanings.forEach(item => {
+                const dropTarget = document.createElement('div');
+                dropTarget.className = 'drop-target';
+                dropTarget.dataset.correctMatch = item.id;
+                
+                const meaningSpan = document.createElement('span');
+                meaningSpan.textContent = item.match;
+                dropTarget.appendChild(meaningSpan);
+                
+                droppableContainer.appendChild(dropTarget);
+            });
+        }
+        
+        // Handle drag start
+        draggableContainer.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', e.target.id);
+            e.dataTransfer.effectAllowed = 'move';
+        });
+
+        // Handle drag over (required to allow dropping)
+        droppableContainer.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            const target = e.target.closest('.drop-target');
+            if (target && !target.querySelector('.drag-item')) {
+                target.classList.add('hovered');
+            }
+        });
+
+        // Handle drag leave
+        droppableContainer.addEventListener('dragleave', (e) => {
+            const target = e.target.closest('.drop-target');
+            if (target) {
+                target.classList.remove('hovered');
+            }
+        });
+
+        // Handle drop
+        droppableContainer.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const target = e.target.closest('.drop-target');
+            if (!target) return;
+
+            const draggedId = e.dataTransfer.getData('text/plain');
+            const draggedElement = document.getElementById(draggedId);
+            
+            // Do not drop if there is already an item
+            if (target.querySelector('.drag-item')) {
+                target.classList.remove('hovered');
+                return;
+            }
+
+            if (draggedElement) {
+                target.appendChild(draggedElement);
+                target.classList.remove('hovered');
+                target.classList.remove('incorrect');
+                target.classList.remove('correct');
+            }
+        });
+        
+        // Checks the matches and provides feedback
+        function checkMatches() {
+            let correctCount = 0;
+            const dropTargets = droppableContainer.querySelectorAll('.drop-target');
+            
+            dropTargets.forEach(target => {
+                const draggedItem = target.querySelector('.drag-item');
+                if (draggedItem) {
+                    const isCorrect = draggedItem.dataset.matchId === target.dataset.correctMatch;
+                    if (isCorrect) {
+                        target.classList.remove('incorrect');
+                        target.classList.add('correct');
+                        correctCount++;
+                    } else {
+                        target.classList.remove('correct');
+                        target.classList.add('incorrect');
+                    }
+                } else {
+                    target.classList.remove('correct');
+                    target.classList.remove('incorrect');
+                }
+            });
+
+            ddFeedback.style.display = 'block';
+            if (correctCount === expressionsData.length) {
+                ddFeedback.innerHTML = '<span class="text-green-500">Parabéns! Você acertou todas as expressões!</span>';
+            } else {
+                ddFeedback.innerHTML = `<span class="text-orange-400">Você acertou ${correctCount} de ${expressionsData.length}. Tente novamente!</span>`;
+            }
+        }
+
+        // Resets the game
+        function resetGame() {
+            renderExercise();
+        }
+
+        checkBtn.addEventListener('click', checkMatches);
+        resetBtn.addEventListener('click', resetGame);
+
+        // Initial render
+        window.onload = renderExercise;
+    </script>
+</body>
+</html>
